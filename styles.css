@@ -1,115 +1,150 @@
 /* ===== GLOBAL STYLES ===== */
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f6f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #1e1e1e; 
+  color: #f1f1f1;
   margin: 0;
   padding: 0;
 }
 
 .container {
-  max-width: 700px;
+  max-width: 800px;
   margin: 40px auto;
   padding: 20px;
-  background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-h1, h2 {
+/* ===== HEADINGS ===== */
+h1 {
   text-align: center;
-  color: #333;
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 30px;
 }
 
 /* ===== SEARCH FORM ===== */
 form {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 input[type="text"] {
   flex: 1;
-  padding: 10px;
+  padding: 12px 15px;
   font-size: 16px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+  border-radius: 8px;
+  border: none;
+  background-color: #2c2c2c;
+  color: #f1f1f1;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+input[type="text"]::placeholder {
+  color: #aaa;
 }
 
 button {
-  padding: 10px 16px;
+  padding: 12px 20px;
   font-size: 16px;
   background-color: #4a90e2;
-  color: white;
+  color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
 }
 
 button:hover {
   background-color: #357abd;
+  transform: translateY(-2px);
 }
 
-/* ===== RESULTS ===== */
-.results {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 6px;
-  background-color: #f9fafb;
+/* ===== ERROR MESSAGE ===== */
+.error {
+  color: #ff6b6b;
+  margin-bottom: 20px;
   display: none;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ===== RESULTS CARD ===== */
+.results {
+  display: none;
+  background-color: #2c2c2c;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .results.highlight {
   border-left: 5px solid #4a90e2;
 }
 
+.results:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+}
+
+/* ===== WORD & PHONETIC ===== */
 .word {
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .phonetic {
-  color: #666;
-  margin-bottom: 10px;
+  font-style: italic;
+  color: #cccccc;
+  margin-bottom: 15px;
 }
 
+/* ===== MEANINGS ===== */
 .part-of-speech {
   font-style: italic;
-  color: #444;
-  margin-top: 10px;
+  color: #ddd;
+  margin-top: 15px;
+  font-weight: 600;
 }
 
 .definition {
   margin: 8px 0;
+  color: #f1f1f1;
+  line-height: 1.5;
 }
 
 .example {
-  color: #555;
-  font-size: 14px;
+  color: #bbb;
+  font-size: 0.95rem;
+  margin-left: 10px;
 }
 
 .synonyms {
-  margin-top: 10px;
-  font-size: 14px;
-  color: #333;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #4a90e2;
 }
 
+/* ===== AUDIO PLAYER ===== */
 audio {
-  margin-top: 10px;
+  margin-top: 15px;
+  width: 100%;
 }
 
-/* ===== ERROR ===== */
-.error {
-  color: #d9534f;
-  margin-top: 10px;
-  display: none;
-}
-
-/* ===== FAVORITES ===== */
+/* ===== FAVORITES CARD ===== */
 .favorites {
   margin-top: 30px;
-  padding: 10px;
-  background-color: #eef6fb;
-  border-radius: 6px;
+  padding: 20px;
+  background-color: #2c2c2c;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+}
+
+.favorites h2 {
+  margin-top: 0;
+  color: #fff;
+  font-size: 1.5rem;
 }
 
 .favorites ul {
@@ -118,11 +153,13 @@ audio {
 }
 
 .favorites li {
-  padding: 5px;
+  padding: 8px;
   cursor: pointer;
   color: #4a90e2;
+  border-radius: 6px;
+  transition: background 0.2s;
 }
 
 .favorites li:hover {
-  text-decoration: underline;
+  background-color: #3a3a3a;
 }
