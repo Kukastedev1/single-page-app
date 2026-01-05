@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordly Dictionary SPA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Wordly Dictionary</h1>
+
+    <!-- Search Form -->
+    <form id="searchForm" aria-label="Dictionary Search Form">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search for a word..."
+        aria-label="Search word"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- Error Message -->
+    <div id="error" class="error"></div>
+
+    <!-- Results -->
+    <div id="results" class="results">
+      <div class="word" id="word"></div>
+      <div class="phonetic" id="phonetic"></div>
+      <audio id="audio" controls></audio>
+
+      <div id="meanings"></div>
+      <button id="saveBtn">Save to Favorites</button>
+    </div>
+
+    <!-- Favorites -->
+    <div id="favorites" class="favorites">
+      <h2>Favorites</h2>
+      <ul id="favoritesList"></ul>
+    </div>
+  </div>
+
+  <script src="index.js" defer></script>
+</body>
+</html>
